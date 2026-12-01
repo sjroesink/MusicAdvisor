@@ -34,11 +34,3 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Trigger Unraid deploy
-        env:
-          WEBHOOK_SECRET: ${{ secrets.UNRAID_DEPLOY_WEBHOOK_SECRET }}
-        run: |
-          curl -fsS -X POST https://deploy.roes.ink/hooks/deploy \
-            -H 'Content-Type: application/json' \
-            -H "X-Webhook-Secret: ${WEBHOOK_SECRET}" \
-            -d '{"stack":"musicadvisor"}'
